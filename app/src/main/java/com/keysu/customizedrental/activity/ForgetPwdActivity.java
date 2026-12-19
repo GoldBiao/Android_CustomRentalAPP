@@ -19,10 +19,8 @@ public class ForgetPwdActivity extends AppCompatActivity implements View.OnClick
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.ib_navigation_back:
-                finish();
-                break;
+        if (view.getId() == R.id.ib_navigation_back) {
+            finish();
         }
     }
 }

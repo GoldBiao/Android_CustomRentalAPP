@@ -83,14 +83,11 @@ public class  SelectActivity extends AppCompatActivity implements View.OnClickLi
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()){
-            case R.id.btn_select:
-                startActivity(new Intent(SelectActivity.this, ConditionSelectActivity.class));
-                break;
-
-            case R.id.tv_clean:
-                historyDataList.clear();
-                break;
+        int id = v.getId();
+        if (id == R.id.btn_select) {
+            startActivity(new Intent(SelectActivity.this, ConditionSelectActivity.class));
+        } else if (id == R.id.tv_clean) {
+            historyDataList.clear();
         }
     }
 }

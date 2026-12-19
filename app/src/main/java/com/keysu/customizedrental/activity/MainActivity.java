@@ -7,8 +7,8 @@ import androidx.viewpager.widget.ViewPager;
 import android.os.Bundle;
 import android.util.Log;
 
-import com.keysu.customizedrental.R;
 import com.keysu.customizedrental.adapter.MyFragmentPagerAdapter;
+import com.keysu.customizedrental.databinding.ActivityMainBinding;
 import com.keysu.customizedrental.fragment.MainFragment;
 import com.keysu.customizedrental.fragment.MeFragment;
 import com.keysu.customizedrental.fragment.MessageFragment;
@@ -18,47 +18,38 @@ import com.keysu.customizedrental.view.TabView;
 import java.util.ArrayList;
 import java.util.List;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
+public class MainActivity extends AppCompatActivity implements TabGroupView.OnItemClickListener {
 
-public class MainActivity extends AppCompatActivity implements TabGroupView.OnItemClickListener{
-    
     private static final String TAG = "MainActivity";
 
-    private List<Fragment> mFragments = new ArrayList<>();
-
-    @BindView(R.id.view_pager)
-    ViewPager mViewPager;
-
-    @BindView(R.id.group_tab_layout)
-    TabGroupView mTabGroupView;
+    private final List<Fragment> mFragments = new ArrayList<>();
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        ButterKnife.bind(this);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         initFragments();
         initView();
     }
 
     private void initView() {
-
-        mTabGroupView.setOnItemClickListener(this);
-        mTabGroupView.setHasNew(1,true);
-        mViewPager.setAdapter(new MyFragmentPagerAdapter(getSupportFragmentManager(),mFragments));
-        mViewPager.setOffscreenPageLimit(3);
-        mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+        binding.groupTabLayout.setOnItemClickListener(this);
+        binding.groupTabLayout.setHasNew(1, true);
+        binding.viewPager.setAdapter(new MyFragmentPagerAdapter(getSupportFragmentManager(), mFragments));
+        binding.viewPager.setOffscreenPageLimit(3);
+        binding.viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                mTabGroupView.onScrolling(position, positionOffset);
+                binding.groupTabLayout.onScrolling(position, positionOffset);
             }
 
             @Override
             public void onPageSelected(int position) {
-                mTabGroupView.setCurrentItem(position);
-                mTabGroupView.setHasNew(position,false);
+                binding.groupTabLayout.setCurrentItem(position);
+                binding.groupTabLayout.setHasNew(position, false);
             }
 
             @Override
@@ -76,8 +67,8 @@ public class MainActivity extends AppCompatActivity implements TabGroupView.OnIt
 
     @Override
     public void onClick(TabView tabLayout, int position) {
-        mViewPager.setCurrentItem(position, false);
-        mTabGroupView.setHasNew(position,false);
+        binding.viewPager.setCurrentItem(position, false);
+        binding.groupTabLayout.setHasNew(position, false);
     }
 
     @Override

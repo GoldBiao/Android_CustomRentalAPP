@@ -26,6 +26,7 @@ import com.kongzue.dialog.interfaces.OnMenuItemClickListener;
 import com.kongzue.dialog.util.DialogSettings;
 import com.kongzue.dialog.v3.BottomMenu;
 import com.lxj.xpopup.XPopup;
+import com.lxj.xpopup.core.BasePopupView;
 import com.lxj.xpopup.interfaces.SimpleCallback;
 
 import java.util.ArrayList;
@@ -69,14 +70,12 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()){
-            case R.id.setting:
-                startActivity(new Intent(ConditionSelectActivity.this,MapSearchHouseActivity.class));
-                finish();
-                break;
-            case R.id.home_page:
-                finish();
-                break;
+        int itemId = item.getItemId();
+        if (itemId == R.id.setting) {
+            startActivity(new Intent(ConditionSelectActivity.this, MapSearchHouseActivity.class));
+            finish();
+        } else if (itemId == R.id.home_page) {
+            finish();
         }
         return true;
     }
@@ -211,18 +210,13 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()){
-            case R.id.rl_area:
-                showCityAreaItem(v);
-                break;
-
-            case R.id.rl_acreage:
-                showAcreageItem(v);
-                break;
-
-            case R.id.iv_back:
-                finish();
-                break;
+        int id = v.getId();
+        if (id == R.id.rl_area) {
+            showCityAreaItem(v);
+        } else if (id == R.id.rl_acreage) {
+            showAcreageItem(v);
+        } else if (id == R.id.iv_back) {
+            finish();
         }
     }
 
@@ -235,13 +229,12 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
                     .maxHeight(600)
                     .setPopupCallback(new SimpleCallback() {
                         @Override
-                        public void onShow() {
+                        public void onShow(BasePopupView popupView) {
                             ToastUtil.show("显示了房屋面积");
                         }
                         @Override
-                        public void onDismiss() {
+                        public void onDismiss(BasePopupView popupView) {
                             tvHouseAcreage.setText(houseAcreageItemView.getHouseAcreage());
-
                         }
                     })
                     .asCustom(new HouseAcreageItemView(ConditionSelectActivity.this));
@@ -259,11 +252,11 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
                 .maxHeight(600)
                 .setPopupCallback(new SimpleCallback() {
                     @Override
-                    public void onShow() {
-                            ToastUtil.show("显示了区域");
+                    public void onShow(BasePopupView popupView) {
+                        ToastUtil.show("显示了区域");
                     }
                     @Override
-                    public void onDismiss() {
+                    public void onDismiss(BasePopupView popupView) {
                         tvCityArea.setText(conditionSelectItemView.getCityArea());
                     }
                 })

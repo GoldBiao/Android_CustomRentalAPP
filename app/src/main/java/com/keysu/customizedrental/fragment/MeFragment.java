@@ -45,29 +45,23 @@ public class MeFragment extends LazyFragment implements View.OnClickListener {
     @Override
     public void onClick(View view) {
         Intent intent = null;
-        switch (view.getId()) {
-            case R.id.txt_album:
-                // 调用系统相册
-                intent = new Intent(Intent.ACTION_PICK,
-                        android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-                startActivityForResult(intent, 1);
-                break;
-            case R.id.txt_card:
-                intent = new Intent(getActivity(), CardActivity.class);
-                startActivity(intent);
-                break;
-            case R.id.txt_collect:
-                ToastUtil.show("收藏");
-                break;
-            case R.id.txt_money:
-                ToastUtil.show("钱包");
-                break;
-            case R.id.txt_smail:
-                ToastUtil.show("表情");
-                break;
-            case R.id.txt_setting:
-                ToastUtil.show("设置");
-                break;
+        int id = view.getId();
+        if (id == R.id.txt_album) {
+            // 调用系统相册
+            intent = new Intent(Intent.ACTION_PICK,
+                    android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            startActivityForResult(intent, 1);
+        } else if (id == R.id.txt_card) {
+            intent = new Intent(getActivity(), CardActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.txt_collect) {
+            ToastUtil.show("收藏");
+        } else if (id == R.id.txt_money) {
+            ToastUtil.show("钱包");
+        } else if (id == R.id.txt_smail) {
+            ToastUtil.show("表情");
+        } else if (id == R.id.txt_setting) {
+            ToastUtil.show("设置");
         }
     }
 }

@@ -116,69 +116,54 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.ib_navigation_back:
-                //返回
-                finish();
-                break;
-            case R.id.et_login_username:
-                mEtLoginPwd.clearFocus();
-                mEtLoginPhone.setFocusableInTouchMode(true);
-                mEtLoginPhone.requestFocus();
-                break;
-            case R.id.et_login_pwd:
-                mEtLoginPhone.clearFocus();
-                mEtLoginPwd.setFocusableInTouchMode(true);
-                mEtLoginPwd.requestFocus();
-                break;
-            case R.id.iv_login_phone_del:
-                //清空手机号
-                mEtLoginPhone.setText(null);
-                break;
-            case R.id.iv_login_pwd_del:
-                //清空密码
-                mEtLoginPwd.setText(null);
-                break;
-            case R.id.bt_login_submit:
-                //登录
-                loginRequest();
-                break;
-            case R.id.bt_login_register:
-                //注册
-                startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
-                break;
-            case R.id.tv_login_forget_pwd:
-                //忘记密码
-                startActivity(new Intent(LoginActivity.this, ForgetPwdActivity.class));
-                break;
-            case R.id.ll_login_layer:
-            case R.id.ll_login_pull:
-                mLlLoginPull.animate().cancel();
-                mLlLoginLayer.animate().cancel();
+        int id = view.getId();
+        if (id == R.id.ib_navigation_back) {
+            //返回
+            finish();
+        } else if (id == R.id.et_login_username) {
+            mEtLoginPwd.clearFocus();
+            mEtLoginPhone.setFocusableInTouchMode(true);
+            mEtLoginPhone.requestFocus();
+        } else if (id == R.id.et_login_pwd) {
+            mEtLoginPhone.clearFocus();
+            mEtLoginPwd.setFocusableInTouchMode(true);
+            mEtLoginPwd.requestFocus();
+        } else if (id == R.id.iv_login_phone_del) {
+            //清空手机号
+            mEtLoginPhone.setText(null);
+        } else if (id == R.id.iv_login_pwd_del) {
+            //清空密码
+            mEtLoginPwd.setText(null);
+        } else if (id == R.id.bt_login_submit) {
+            //登录
+            loginRequest();
+        } else if (id == R.id.bt_login_register) {
+            //注册
+            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+        } else if (id == R.id.tv_login_forget_pwd) {
+            //忘记密码
+            startActivity(new Intent(LoginActivity.this, ForgetPwdActivity.class));
+        } else if (id == R.id.ll_login_layer || id == R.id.ll_login_pull) {
+            mLlLoginPull.animate().cancel();
+            mLlLoginLayer.animate().cancel();
 
-                int height = mLlLoginOptions.getHeight();
-                float progress = (mLlLoginLayer.getTag() != null && mLlLoginLayer.getTag() instanceof Float) ? (float) mLlLoginLayer.getTag() : 1;
-                int time = (int) (360 * progress);
+            int height = mLlLoginOptions.getHeight();
+            float progress = (mLlLoginLayer.getTag() != null && mLlLoginLayer.getTag() instanceof Float) ? (float) mLlLoginLayer.getTag() : 1;
+            int time = (int) (360 * progress);
 
-                if (mLlLoginPull.getTag() != null) {
-                    mLlLoginPull.setTag(null);
-                    glide(height, progress, time);
-                } else {
-                    mLlLoginPull.setTag(true);
-                    upGlide(height, progress, time);
-                }
-                break;
-            case R.id.ib_login_weibo:
-                weiboLogin();
-                break;
-            case R.id.ib_login_qq:
-                qqLogin();
-                break;
-            case R.id.ib_login_wx:
-                weixinLogin();
-                break;
-            default:
-                break;
+            if (mLlLoginPull.getTag() != null) {
+                mLlLoginPull.setTag(null);
+                glide(height, progress, time);
+            } else {
+                mLlLoginPull.setTag(true);
+                upGlide(height, progress, time);
+            }
+        } else if (id == R.id.ib_login_weibo) {
+            weiboLogin();
+        } else if (id == R.id.ib_login_qq) {
+            qqLogin();
+        } else if (id == R.id.ib_login_wx) {
+            weixinLogin();
         }
     }
 

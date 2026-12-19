@@ -9,6 +9,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -136,10 +137,11 @@ public class MapSearchHouseActivity extends AppCompatActivity {
             permissionList.add(Manifest.permission.ACCESS_FINE_LOCATION);
         }
         if (ContextCompat.checkSelfPermission(MapSearchHouseActivity.this,
-                Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED){
-            permissionList.add(Manifest.permission.READ_PHONE_STATE);
+                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
+            permissionList.add(Manifest.permission.ACCESS_COARSE_LOCATION);
         }
-        if (ContextCompat.checkSelfPermission(MapSearchHouseActivity.this,
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P
+                && ContextCompat.checkSelfPermission(MapSearchHouseActivity.this,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
             permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
         }
@@ -290,11 +292,10 @@ public class MapSearchHouseActivity extends AppCompatActivity {
                 View.OnClickListener onClickListener = new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        switch (v.getId()){
-                            case R.id.see_info:
-                                ToastUtil.show("点击了“查看详细”");
-                                break;
-                            case R.id.dialog_mapgo:
+                        int id = v.getId();
+                        if (id == R.id.see_info) {
+                            ToastUtil.show("点击了“查看详细”");
+                        } else if (id == R.id.dialog_mapgo) {
 
                                 BottomMenu.show(MapSearchHouseActivity.this, new String[]{"公交路线", "驾车路线", "步行路线", "骑行路线"}, new OnMenuItemClickListener() {
                                     @Override
@@ -364,10 +365,8 @@ public class MapSearchHouseActivity extends AppCompatActivity {
 
 
 
-                                break;
-                            case R.id.dialog_close:
-                                ToastUtil.show("点击了“关闭”");
-                                break;
+                        } else if (id == R.id.dialog_close) {
+                            ToastUtil.show("点击了“关闭”");
                         }
                         mBaiduMap.hideInfoWindow();
                     }

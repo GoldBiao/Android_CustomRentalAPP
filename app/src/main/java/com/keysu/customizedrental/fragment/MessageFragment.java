@@ -46,31 +46,25 @@ public class MessageFragment extends LazyFragment implements View.OnClickListene
 
         Intent intent = new Intent();
 
-        switch (view.getId()){
-            case R.id.house_master1:
-                intent.putExtra("who", "房东1");
-                intent.putExtra("whose", 1);
-                break;
-            case R.id.house_master2:
-                intent.putExtra("who", "房东2");
-                intent.putExtra("whose", 2);
-                break;
-            case R.id.house_master3:
-                intent.putExtra("who", "房东3");
-                intent.putExtra("whose", 3);
-                break;
-            case R.id.house_master4:
-                intent.putExtra("who", "房东4");
-                intent.putExtra("whose", 4);
-                break;
-            case R.id.house_master5:
-                intent.putExtra("who", "房东5");
-                intent.putExtra("whose", 5);
-                break;
-            case R.id.house_master6:
-                intent.putExtra("who", "房东6");
-                intent.putExtra("whose", 6);
-                break;
+        int id = view.getId();
+        if (id == R.id.house_master1) {
+            intent.putExtra("who", "房东1");
+            intent.putExtra("whose", 1);
+        } else if (id == R.id.house_master2) {
+            intent.putExtra("who", "房东2");
+            intent.putExtra("whose", 2);
+        } else if (id == R.id.house_master3) {
+            intent.putExtra("who", "房东3");
+            intent.putExtra("whose", 3);
+        } else if (id == R.id.house_master4) {
+            intent.putExtra("who", "房东4");
+            intent.putExtra("whose", 4);
+        } else if (id == R.id.house_master5) {
+            intent.putExtra("who", "房东5");
+            intent.putExtra("whose", 5);
+        } else if (id == R.id.house_master6) {
+            intent.putExtra("who", "房东6");
+            intent.putExtra("whose", 6);
         }
         intent.setClass(getActivity(), ItemDetailActivity.class);
         startActivity(intent);
