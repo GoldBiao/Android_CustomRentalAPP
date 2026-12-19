@@ -1,20 +1,20 @@
 package com.keysu.customizedrental.activity;
-//条件找房界面
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.keysu.customizedrental.R;
 import com.keysu.customizedrental.adapter.HouseListAdapter;
@@ -22,50 +22,58 @@ import com.keysu.customizedrental.entity.HouseList;
 import com.keysu.customizedrental.utils.ToastUtil;
 import com.keysu.customizedrental.view.ConditionSelectItemView;
 import com.keysu.customizedrental.view.HouseAcreageItemView;
-import com.keysu.customizedrental.view.OnItemClickListener;
-import com.kongzue.dialog.interfaces.OnMenuItemClickListener;
+import com.keysu.customizedrental.viewmodel.HouseViewModel;
 import com.kongzue.dialog.util.DialogSettings;
-import com.kongzue.dialog.v3.BottomMenu;
 import com.lxj.xpopup.XPopup;
 import com.lxj.xpopup.core.BasePopupView;
 import com.lxj.xpopup.interfaces.SimpleCallback;
 
 import java.util.ArrayList;
-import java.util.List;
 
+// 条件找房界面
+public class ConditionSelectActivity extends AppCompatActivity implements View.OnClickListener {
 
-public class ConditionSelectActivity extends AppCompatActivity implements View.OnClickListener{
-    private static final String TAG = "ConditionSelectActivity";
+    public static final String EXTRA_KEYWORD = "extra_keyword";
 
-    TextView tvCityArea;
-
-    TextView tvHouseAcreage;
-
-    ImageView ivBack;
-
-    Toolbar toolbar;
+    private TextView tvCityArea;
+    private TextView tvHouseAcreage;
+    private ImageView ivBack;
+    private Toolbar toolbar;
 
     private ConditionSelectItemView conditionSelectItemView;
-
     private HouseAcreageItemView houseAcreageItemView;
 
-    private List<HouseList> houseLists = new ArrayList<>();
+    private HouseViewModel houseViewModel;
+    private HouseListAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_condition_select);
-        initData();
+
+        houseViewModel = new ViewModelProvider(this).get(HouseViewModel.class);
         initView();
-        this.setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayShowTitleEnabled(false);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
 
+        String keyword = getIntent().getStringExtra(EXTRA_KEYWORD);
+        if (!TextUtils.isEmpty(keyword)) {
+            houseViewModel.setKeywordFilter(keyword);
+        }
 
+        houseViewModel.getFilteredHouses().observe(this, houses -> {
+            adapter.submitList(houses);
+            if (houses == null || houses.isEmpty()) {
+                ToastUtil.show("当前筛选条件下暂无房源");
+            }
+        });
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.toolbar,menu);
+        getMenuInflater().inflate(R.menu.toolbar, menu);
         return true;
     }
 
@@ -81,115 +89,32 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
         return true;
     }
 
-    private void initData() {
-        HouseList h1 = new HouseList(R.mipmap.h1,"白云区泰村镇","55m²",
-                "卡顿大酒店，陈田花园","2年",1600,false);
-        houseLists.add(h1);
-        HouseList h2 = new HouseList(R.mipmap.h2,"白云区云翔路","75m²",
-                "白云山风景区，南方医院","1.5年",2000,true);
-        houseLists.add(h2);
-        HouseList h3 = new HouseList(R.mipmap.h3,"白云区沙太北路","90m²",
-                "广州誉德莱国际学校，天健家具装饰广场","1年",2600,true);
-        houseLists.add(h3);
-        HouseList h4 = new HouseList(R.mipmap.h4,"白云区同和路","120m²",
-                "中大附属外国语小学，南湖游乐园","3年",4000,true);
-        houseLists.add(h4);
-        HouseList h5 = new HouseList(R.mipmap.h5,"海珠区西碌北大街","88m²",
-                "广州协佳医院","2年",2100,true);
-        houseLists.add(h5);
-        HouseList h6 = new HouseList(R.mipmap.h1,"白云区泰村镇","55m²",
-                "卡顿大酒店，陈田花园","2年",1600,false);
-        houseLists.add(h6);
-        HouseList h7 = new HouseList(R.mipmap.h2,"白云区云翔路","75m²",
-                "白云山风景区，南方医院","1.5年",2000,true);
-        houseLists.add(h7);
-        HouseList h8 = new HouseList(R.mipmap.h3,"白云区沙太北路","90m²",
-                "广州誉德莱国际学校，天健家具装饰广场","1年",2600,true);
-        houseLists.add(h8);
-        HouseList h9 = new HouseList(R.mipmap.h4,"白云区同和路","120m²",
-                "中大附属外国语小学，南湖游乐园","3年",4000,true);
-        houseLists.add(h9);
-        HouseList h10 = new HouseList(R.mipmap.h5,"海珠区西碌北大街","88m²",
-                "广州协佳医院","2年",2100,true);
-        houseLists.add(h10);
-    }
-
     private void initView() {
         toolbar = findViewById(R.id.toolbartitle);
-        toolbar.setNavigationOnClickListener(view -> {
-            finish();
-        });
+        toolbar.setNavigationOnClickListener(view -> finish());
+
         tvCityArea = findViewById(R.id.tv_area);
         tvHouseAcreage = findViewById(R.id.tv_acreage);
         ivBack = findViewById(R.id.iv_back);
         ivBack.setOnClickListener(this);
+
         DialogSettings.style = DialogSettings.STYLE.STYLE_IOS;
         findViewById(R.id.rl_area).setOnClickListener(this);
         findViewById(R.id.rl_acreage).setOnClickListener(this);
+
         RecyclerView recyclerView = findViewById(R.id.house_list_recyclerview);
-        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
-        recyclerView.setLayoutManager(layoutManager);
-        HouseListAdapter adapter = new HouseListAdapter(houseLists);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new HouseListAdapter(new ArrayList<>());
         recyclerView.setAdapter(adapter);
-        adapter.setOnItemClickListener(new OnItemClickListener() {
-                                           @Override
-                                           public void onItemClick(View view, int postion) {
-                                               HouseList house = houseLists.get(postion);
-                                               final String destination = house.getHouseAddress();
-                                               BottomMenu.show(ConditionSelectActivity.this, new String[]{"公交路线", "驾车路线", "步行路线", "骑行路线"},
-                                                       new OnMenuItemClickListener() {
-                                                   @Override
-                                                   public void onClick(String text, int index) {
-                                                        switch (index) {
-                                                            case 0:
-                                                                openBaiduNavigation(destination, "transit", true);
-                                                                break;
-                                                            case 1:
-                                                                openBaiduNavigation(destination, "driving", false);
-                                                                break;
-                                                            case 2:
-                                                                openBaiduNavigation(destination, "walking", false);
-                                                                break;
-                                                            case 3:
-                                                                openBaiduNavigation(destination, "riding", false);
-                                                                break;
-                                                        }
-                                                   }
-                                               }).setCustomView(R.layout.layout_baidu_map_buttom_menu, new BottomMenu.OnBindView() {
-                                                   @Override
-                                                   public void onBind(BottomMenu bottomMenu, View v) {
-                                                       //绑定布局事件
-                                                       v.setOnClickListener(new View.OnClickListener() {
-                                                           @Override
-                                                           public void onClick(View v) {
 
-                                                           }
-                                                       });
-                                                   }
-                                               });
-                                           }
-                                       });
-
-
+        adapter.setOnItemClickListener((view, position) -> {
+            HouseList house = adapter.getItem(position);
+            if (house != null) {
+                Intent intent = new Intent(ConditionSelectActivity.this, HouseDetailActivity.class);
+                intent.putExtra(HouseDetailActivity.EXTRA_HOUSE, house);
+                startActivity(intent);
             }
-
-
-
-    private void openBaiduNavigation(String destination, String mode, boolean isTransit) {
-        StringBuilder uriBuilder = new StringBuilder("baidumap://map/direction?")
-                .append("destination=").append(Uri.encode(destination))
-                .append("&coord_type=bd09ll")
-                .append("&mode=").append(mode);
-        if (isTransit) {
-            uriBuilder.append("&sy=0&index=0&target=1");
-        }
-        uriBuilder.append("&src=andr.customizedrental.app");
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriBuilder.toString()));
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            ToastUtil.show("未检测到百度地图客户端，请先安装百度地图");
-        }
+        });
     }
 
     @Override
@@ -204,51 +129,45 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
         }
     }
 
-    //房屋面积选择
+    // 房屋面积选择
     private void showAcreageItem(final View v) {
-
-        if(houseAcreageItemView ==null){
+        if (houseAcreageItemView == null) {
             houseAcreageItemView = (HouseAcreageItemView) new XPopup.Builder(ConditionSelectActivity.this)
                     .atView(v)
                     .maxHeight(600)
                     .setPopupCallback(new SimpleCallback() {
                         @Override
-                        public void onShow(BasePopupView popupView) {
-                            ToastUtil.show("显示了房屋面积");
-                        }
-                        @Override
                         public void onDismiss(BasePopupView popupView) {
-                            tvHouseAcreage.setText(houseAcreageItemView.getHouseAcreage());
+                            String selected = houseAcreageItemView.getHouseAcreage();
+                            if (!TextUtils.isEmpty(selected)) {
+                                tvHouseAcreage.setText(selected);
+                                houseViewModel.setAcreageFilter(selected);
+                            }
                         }
                     })
                     .asCustom(new HouseAcreageItemView(ConditionSelectActivity.this));
         }
-
         houseAcreageItemView.show();
-
     }
 
-    //区域选择
+    // 区域选择
     public void showCityAreaItem(final View v) {
-        if(conditionSelectItemView ==null){
-        conditionSelectItemView = (ConditionSelectItemView) new XPopup.Builder(ConditionSelectActivity.this)
-                .atView(v)
-                .maxHeight(600)
-                .setPopupCallback(new SimpleCallback() {
-                    @Override
-                    public void onShow(BasePopupView popupView) {
-                        ToastUtil.show("显示了区域");
-                    }
-                    @Override
-                    public void onDismiss(BasePopupView popupView) {
-                        tvCityArea.setText(conditionSelectItemView.getCityArea());
-                    }
-                })
-                .asCustom(new ConditionSelectItemView(ConditionSelectActivity.this));
-    }
-
+        if (conditionSelectItemView == null) {
+            conditionSelectItemView = (ConditionSelectItemView) new XPopup.Builder(ConditionSelectActivity.this)
+                    .atView(v)
+                    .maxHeight(600)
+                    .setPopupCallback(new SimpleCallback() {
+                        @Override
+                        public void onDismiss(BasePopupView popupView) {
+                            String selected = conditionSelectItemView.getCityArea();
+                            if (!TextUtils.isEmpty(selected)) {
+                                tvCityArea.setText(selected);
+                                houseViewModel.setAreaFilter(selected);
+                            }
+                        }
+                    })
+                    .asCustom(new ConditionSelectItemView(ConditionSelectActivity.this));
+        }
         conditionSelectItemView.show();
     }
-
 }
-
