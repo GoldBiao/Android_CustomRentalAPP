@@ -41,7 +41,7 @@
 
         <meta-data
             android:name="com.baidu.lbsapi.API_KEY"
-            android:value="GttUhumb7gAGBXBM4FsN2Wn9GAGTPj5N" />
+            android:value="${BAIDU_MAP_API_KEY}" />
 
         <activity
             android:name="com.keysu.customizedrental.activity.LoginActivity"

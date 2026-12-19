@@ -108,7 +108,6 @@ public class MainFragment extends LazyFragment implements View.OnClickListener {
         tvCity.setOnClickListener(this);
         tvSelectBanner = (TextBannerView) findViewById(R.id.tv_select);
         banner = (Banner) findViewById(R.id.banner);
-        banner.addBannerLifecycleObserver(this);
     }
 
     @Override
@@ -173,20 +172,30 @@ public class MainFragment extends LazyFragment implements View.OnClickListener {
     @Override
     protected void onFragmentStartLazy() {
         super.onFragmentStartLazy();
-        tvSelectBanner.startViewAnimator();
-        banner.start();
+        if (tvSelectBanner != null) {
+            tvSelectBanner.startViewAnimator();
+        }
+        if (banner != null) {
+            banner.start();
+        }
     }
 
     @Override
     protected void onFragmentStopLazy() {
         super.onFragmentStopLazy();
-        tvSelectBanner.stopViewAnimator();
-        banner.stop();
+        if (tvSelectBanner != null) {
+            tvSelectBanner.stopViewAnimator();
+        }
+        if (banner != null) {
+            banner.stop();
+        }
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-        banner.destroy();
+        if (banner != null) {
+            banner.destroy();
+        }
     }
 }

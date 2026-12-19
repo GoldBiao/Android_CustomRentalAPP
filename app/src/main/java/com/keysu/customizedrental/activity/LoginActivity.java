@@ -370,9 +370,23 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
     //登录
     private void loginRequest() {
-        Intent intent = new Intent(LoginActivity.this,MainActivity.class);
+        String username = mEtLoginPhone.getText().toString().trim();
+        String pwd = mEtLoginPwd.getText().toString().trim();
+        if (TextUtils.isEmpty(username) || TextUtils.isEmpty(pwd)) {
+            Toast.makeText(this, "请输入账号和密码", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mLayBackBar != null && mLayBackBar.getViewTreeObserver().isAlive()) {
+            mLayBackBar.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        }
     }
 
     //微博登录

@@ -6,6 +6,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -133,60 +134,26 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
         adapter.setOnItemClickListener(new OnItemClickListener() {
                                            @Override
                                            public void onItemClick(View view, int postion) {
-                                               ToastUtil.show("点击了第ace" + postion);
+                                               HouseList house = houseLists.get(postion);
+                                               final String destination = house.getHouseAddress();
                                                BottomMenu.show(ConditionSelectActivity.this, new String[]{"公交路线", "驾车路线", "步行路线", "骑行路线"},
                                                        new OnMenuItemClickListener() {
                                                    @Override
                                                    public void onClick(String text, int index) {
-
-
                                                         switch (index) {
                                                             case 0:
-                                                                // 公交路线规划
-                                                                Intent i1 = new Intent();
-                                                                i1.setData(Uri.parse("baidumap://map/direction?" +
-                                                                        "destination=广州市白云区泰村镇" +
-                                                                        "&coord_type=bd09ll" +
-                                                                        "&mode=transit" +
-                                                                        "&sy=0" +
-                                                                        "&index=0" +
-                                                                        "&target=1" +
-                                                                        "&src=andr.baidu.openAPIdemo"));
-                                                                startActivity(i1);
+                                                                openBaiduNavigation(destination, "transit", true);
                                                                 break;
                                                             case 1:
-                                                                // 驾车导航
-                                                                Intent i2 = new Intent();
-                                                                i2.setData(Uri.parse("baidumap://map/direction?" +
-                                                                        "destination=文光塔" +
-                                                                        "&coord_type=bd09ll" +
-                                                                        "&mode=driving" +
-                                                                        "&src=andr.baidu.openAPIdemo"));
-                                                                startActivity(i2);
+                                                                openBaiduNavigation(destination, "driving", false);
                                                                 break;
                                                             case 2:
-                                                                // 步行路线规划
-                                                                Intent i3 = new Intent();
-                                                                i3.setData(Uri.parse("baidumap://map/direction?" +
-                                                                        "destination=文光塔" +
-                                                                        "&coord_type=bd09ll" +
-                                                                        "&mode=walking" +
-                                                                        "&src=andr.baidu.openAPIdemo"));
-                                                                startActivity(i3);
+                                                                openBaiduNavigation(destination, "walking", false);
                                                                 break;
                                                             case 3:
-                                                                // 骑行路线规划
-                                                                Intent i4 = new Intent();
-                                                                i4.setData(Uri.parse("baidumap://map/direction?" +
-                                                                        "destination=文光塔" +
-                                                                        "&coord_type=bd09ll" +
-                                                                        "&mode=riding" +
-                                                                        "&src=andr.baidu.openAPIdemo"));
-                                                                startActivity(i4);
+                                                                openBaiduNavigation(destination, "riding", false);
                                                                 break;
                                                         }
-
-
                                                    }
                                                }).setCustomView(R.layout.layout_baidu_map_buttom_menu, new BottomMenu.OnBindView() {
                                                    @Override
@@ -207,6 +174,23 @@ public class ConditionSelectActivity extends AppCompatActivity implements View.O
             }
 
 
+
+    private void openBaiduNavigation(String destination, String mode, boolean isTransit) {
+        StringBuilder uriBuilder = new StringBuilder("baidumap://map/direction?")
+                .append("destination=").append(Uri.encode(destination))
+                .append("&coord_type=bd09ll")
+                .append("&mode=").append(mode);
+        if (isTransit) {
+            uriBuilder.append("&sy=0&index=0&target=1");
+        }
+        uriBuilder.append("&src=andr.customizedrental.app");
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriBuilder.toString()));
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            ToastUtil.show("未检测到百度地图客户端，请先安装百度地图");
+        }
+    }
 
     @Override
     public void onClick(View v) {
