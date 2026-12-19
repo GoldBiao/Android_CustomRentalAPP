@@ -24,6 +24,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.keysu.customizedrental.R;
+import com.keysu.customizedrental.data.local.SessionManager;
 
 
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener,
@@ -53,9 +54,19 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     private int mLogoHeight;
     private int mLogoWidth;
 
+    private SessionManager sessionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        sessionManager = new SessionManager(this);
+        if (sessionManager.isLoggedIn()) {
+            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_login);
 
         initViews();
@@ -376,6 +387,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             Toast.makeText(this, "请输入账号和密码", Toast.LENGTH_SHORT).show();
             return;
         }
+        sessionManager.saveLogin(username);
         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);

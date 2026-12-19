@@ -2,24 +2,19 @@ package com.keysu.customizedrental.view;
 
 import android.content.Context;
 import android.util.Log;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
 import androidx.annotation.NonNull;
 
 import com.keysu.customizedrental.R;
-import com.keysu.customizedrental.utils.ToastUtil;
 import com.lxj.xpopup.impl.PartShadowPopupView;
 
-public class HouseAcreageItemView extends PartShadowPopupView{
+public class HouseAcreageItemView extends PartShadowPopupView {
 
-
-    private String[] acreage = { "50m²以下","50-80m²","80-100m²","100m²以上"};
-
-
-    ListView acreageListView;
+    private final String[] acreage = {
+            "不限面积", "50m²以下", "50-80m²", "80-100m²", "100m²以上"
+    };
 
     private String houseAcreage;
 
@@ -43,39 +38,25 @@ public class HouseAcreageItemView extends PartShadowPopupView{
     @Override
     protected void onCreate() {
         super.onCreate();
-
-        initView();
-
-    }
-
-    private void initView() {
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(
                 getContext(), android.R.layout.simple_list_item_1, acreage);
-        acreageListView = findViewById(R.id.acreage_listview);
+        ListView acreageListView = findViewById(R.id.acreage_listview);
         acreageListView.setAdapter(arrayAdapter);
-
-
-        acreageListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                ToastUtil.show("点击了"+acreage[position]);
-                setHouseAcreage(acreage[position]);
-                dismiss();
-            }
+        acreageListView.setOnItemClickListener((parent, view, position, id) -> {
+            setHouseAcreage(acreage[position]);
+            dismiss();
         });
     }
 
     @Override
     protected void onShow() {
         super.onShow();
-        Log.e("tag","CustomPartShadowPopupView onShow");
+        Log.d("HouseAcreageItemView", "onShow");
     }
 
     @Override
     protected void onDismiss() {
         super.onDismiss();
-        Log.e("tag","CustomPartShadowPopupView onDismiss");
+        Log.d("HouseAcreageItemView", "onDismiss");
     }
-
-
 }

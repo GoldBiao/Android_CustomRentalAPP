@@ -40,6 +40,7 @@ import com.baidu.mapapi.search.geocode.OnGetGeoCoderResultListener;
 import com.baidu.mapapi.search.geocode.ReverseGeoCodeOption;
 import com.baidu.mapapi.search.geocode.ReverseGeoCodeResult;
 import com.keysu.customizedrental.R;
+import com.keysu.customizedrental.entity.HouseList;
 import com.keysu.customizedrental.utils.ToastUtil;
 import com.kongzue.dialog.interfaces.OnMenuItemClickListener;
 import com.kongzue.dialog.v3.BottomMenu;
@@ -300,7 +301,12 @@ public class MapSearchHouseActivity extends AppCompatActivity {
                     public void onClick(View v) {
                         int id = v.getId();
                         if (id == R.id.see_info) {
-                            ToastUtil.show("点击了“查看详细”");
+                            String addr = !TextUtils.isEmpty(currentAddress) ? currentAddress : "地图选点房源";
+                            HouseList house = new HouseList(R.mipmap.h1, addr, "75m²",
+                                    "地图找房推荐房源，交通便利，拎包入住", "1年", 2400, false);
+                            Intent detailIntent = new Intent(MapSearchHouseActivity.this, HouseDetailActivity.class);
+                            detailIntent.putExtra(HouseDetailActivity.EXTRA_HOUSE, house);
+                            startActivity(detailIntent);
                         } else if (id == R.id.dialog_mapgo) {
                             BottomMenu.show(MapSearchHouseActivity.this,
                                     new String[]{"公交路线", "驾车路线", "步行路线", "骑行路线"},

@@ -1,53 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    android:id="@+id/house_master1"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="120dp"
-    android:background="#F8F8F8"
-    android:layout_marginBottom="5dp"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="6dp"
+    android:background="@android:color/white"
+    android:padding="12dp">
 
     <ImageView
-        android:id="@+id/iv_house_head"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_margin="5dp"
-        android:src="@mipmap/f1"/>
-
-    <TextView
-        android:id="@+id/tv_house_address"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:hint="房东1"
-        android:layout_toRightOf="@id/iv_house_head"
-        android:layout_alignTop="@id/iv_house_head"
-        android:layout_margin="12dp"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="@color/black2"
-        android:maxLines="1"
-        />
-
-    <TextView
-        android:id="@+id/tv_rental_years"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_toRightOf="@id/iv_house_head"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="30dp"
-        android:layout_marginLeft="12dp"
-        android:hint="什么时候过来看看？"/>
-
-    <TextView
-        android:id="@+id/tv_price"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        android:hint="19:31"
-        android:layout_alignParentRight="true"
+        android:id="@+id/iv_landlord_avatar"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_centerVertical="true"
-        android:layout_marginRight="10dp"
-        android:textColor="#f15a24"/>
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@mipmap/f1" />
+
+    <TextView
+        android:id="@+id/tv_landlord_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/iv_landlord_avatar"
+        android:layout_marginStart="12dp"
+        android:layout_toStartOf="@id/tv_last_time"
+        android:layout_toEndOf="@id/iv_landlord_avatar"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/black2"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_last_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/iv_landlord_avatar"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="2dp"
+        android:layout_toStartOf="@id/tv_last_time"
+        android:layout_toEndOf="@id/iv_landlord_avatar"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#666666"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tv_last_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="8dp"
+        android:textColor="#f15a24"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
 </RelativeLayout>
