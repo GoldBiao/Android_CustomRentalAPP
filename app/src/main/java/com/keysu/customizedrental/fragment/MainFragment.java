@@ -108,24 +108,18 @@ public class MainFragment extends LazyFragment implements View.OnClickListener {
         tvCity.setOnClickListener(this);
         tvSelectBanner = (TextBannerView) findViewById(R.id.tv_select);
         banner = (Banner) findViewById(R.id.banner);
-        banner.addBannerLifecycleObserver(this);
     }
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.tv_select:
-                break;
-
-            case R.id.rl_condition_select:
-                startActivity(new Intent(getActivity(), ConditionSelectActivity.class));
-                break;
-
-            case R.id.rl_map_select:
-                startActivity(new Intent(getActivity(), MapSearchHouseActivity.class));
-                break;
-
-            case R.id.tv_city:
+        int id = v.getId();
+        if (id == R.id.tv_select) {
+            return;
+        } else if (id == R.id.rl_condition_select) {
+            startActivity(new Intent(getActivity(), ConditionSelectActivity.class));
+        } else if (id == R.id.rl_map_select) {
+            startActivity(new Intent(getActivity(), MapSearchHouseActivity.class));
+        } else if (id == R.id.tv_city) {
                 List<HotCity> hotCities = new ArrayList<>();
                 hotCities.add(new HotCity("北京", "北京", "101010100")); //code为城市代码
                 hotCities.add(new HotCity("上海", "上海", "101020100"));
@@ -156,7 +150,6 @@ public class MainFragment extends LazyFragment implements View.OnClickListener {
                         }
                     })
                     .show();
-                break;
         }
     }
 
@@ -179,20 +172,30 @@ public class MainFragment extends LazyFragment implements View.OnClickListener {
     @Override
     protected void onFragmentStartLazy() {
         super.onFragmentStartLazy();
-        tvSelectBanner.startViewAnimator();
-        banner.start();
+        if (tvSelectBanner != null) {
+            tvSelectBanner.startViewAnimator();
+        }
+        if (banner != null) {
+            banner.start();
+        }
     }
 
     @Override
     protected void onFragmentStopLazy() {
         super.onFragmentStopLazy();
-        tvSelectBanner.stopViewAnimator();
-        banner.stop();
+        if (tvSelectBanner != null) {
+            tvSelectBanner.stopViewAnimator();
+        }
+        if (banner != null) {
+            banner.stop();
+        }
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-        banner.destroy();
+        if (banner != null) {
+            banner.destroy();
+        }
     }
 }

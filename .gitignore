@@ -12,3 +12,8 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Signing keys & secrets
+*.jks
+*.keystore
+*.p12

@@ -9,13 +9,13 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.keysu.customizedrental.R;
 import com.keysu.customizedrental.entity.MainImageData;
 import com.youth.banner.adapter.BannerAdapter;
 
 import java.util.List;
 
 public class MainImageAdapter extends BannerAdapter<MainImageData, MainImageAdapter.BannerViewHolder> {
-
 
     public MainImageAdapter(List<MainImageData> datas) {
         super(datas);
@@ -24,7 +24,7 @@ public class MainImageAdapter extends BannerAdapter<MainImageData, MainImageAdap
     @Override
     public BannerViewHolder onCreateHolder(ViewGroup parent, int viewType) {
         ImageView imageView = new ImageView(parent.getContext());
-        //注意，必须设置为match_parent，这个是viewpager2强制要求的
+        // 注意，必须设置为 match_parent，这个是 ViewPager2 强制要求的
         imageView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
@@ -34,20 +34,23 @@ public class MainImageAdapter extends BannerAdapter<MainImageData, MainImageAdap
 
     @Override
     public void onBindView(BannerViewHolder holder, MainImageData data, int position, int size) {
-        //holder.imageView.setImageResource(data.imageRes);
-        Glide.with(holder.imageView.getContext()).load((String)data.getImageUrl()).into(holder.imageView);
+        int fallbackRes = (position % 2 == 0) ? R.mipmap.h1 : R.mipmap.h2;
+        Glide.with(holder.imageView.getContext())
+                .load(data.getImageUrl())
+                .placeholder(fallbackRes)
+                .error(fallbackRes)
+                .into(holder.imageView);
         holder.itemView.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        //点击事件
-                        Toast.makeText(v.getContext(),"点击了"+position,Toast.LENGTH_SHORT).show();
+                        Toast.makeText(v.getContext(), "点击了" + position, Toast.LENGTH_SHORT).show();
                     }
                 }
         );
     }
 
-    class BannerViewHolder extends RecyclerView.ViewHolder {
+    static class BannerViewHolder extends RecyclerView.ViewHolder {
         ImageView imageView;
 
         public BannerViewHolder(@NonNull ImageView view) {

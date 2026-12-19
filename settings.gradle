@@ -1,2 +1,27 @@
-rootProject.name='Customized Rental'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+        // Scoped fallback mirror for legacy JCenter-only libraries
+        maven {
+            url "https://maven.aliyun.com/repository/jcenter"
+            content {
+                includeGroup "com.kongzue.dialog_v3x"
+                includeGroup "com.superluo"
+            }
+        }
+    }
+}
+
+rootProject.name = 'Customized Rental'
 include ':app'

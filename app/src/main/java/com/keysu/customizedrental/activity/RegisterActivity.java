@@ -10,178 +10,123 @@ import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.view.ViewTreeObserver;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.keysu.customizedrental.R;
+import com.keysu.customizedrental.databinding.ActivityRegisterBinding;
 import com.keysu.customizedrental.utils.StringUtil;
 import com.keysu.customizedrental.utils.ToastUtil;
 import com.kongzue.dialog.v3.FullScreenDialog;
 
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
-
 public class RegisterActivity extends AppCompatActivity implements View.OnClickListener, View.OnFocusChangeListener, ViewTreeObserver.OnGlobalLayoutListener, TextWatcher {
 
-    @BindView(R.id.et_register_username)
-    EditText etRegisterUsername;
-    @BindView(R.id.iv_register_phone_del)
-    ImageView ivRegisterUsernameDel;
-    @BindView(R.id.et_register_auth_code)
-    EditText etRegisterAuthCode;
-    @BindView(R.id.tv_register_sms_call)
-    TextView tvRegisterSmsCall;
-    @BindView(R.id.et_register_pwd_input)
-    EditText etRegisterPwdInput;
-    @BindView(R.id.iv_register_pwd_see)
-    ImageView ivRegisterPwdSee;
-    @BindView(R.id.cb_protocol)
-    CheckBox cbProtocol;
-    @BindView(R.id.tv_protocol)
-    TextView tvProtocol;
-    @BindView(R.id.bt_register_submit)
-    Button btRegisterSubmit;
+    private ActivityRegisterBinding binding;
 
-
-    //导航栏
-    @BindView(R.id.ly_register_bar)
-    LinearLayout mLayBackBar;
-    @BindView(R.id.ib_navigation_back)
-    ImageButton mIbNavigationBack;
-
-
-    //设置密码框可视的图标
-    private int[] images = new int[]{
+    // 设置密码框可视的图标
+    private final int[] images = new int[]{
             R.mipmap.ic_eye,
             R.mipmap.ic_eye_see
     };
 
     private boolean isEye = false;
 
-
-
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_register);
-        ButterKnife.bind(this);
+        binding = ActivityRegisterBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         initViews();
     }
 
-
     private void initViews() {
-        mIbNavigationBack.setOnClickListener(this);
-        tvProtocol.setOnClickListener(this);
+        binding.lyRegisterBar.ibNavigationBack.setOnClickListener(this);
+        binding.tvProtocol.setOnClickListener(this);
 
-        ivRegisterPwdSee.setOnClickListener(this);
-        ivRegisterPwdSee.setImageResource(images[0]);
+        binding.ivRegisterPwdSee.setOnClickListener(this);
+        binding.ivRegisterPwdSee.setImageResource(images[0]);
 
-        etRegisterUsername.setInputType(InputType.TYPE_CLASS_PHONE);
-        etRegisterAuthCode.setInputType(InputType.TYPE_CLASS_NUMBER);
-        StringUtil.StringWatcher(etRegisterPwdInput);
+        binding.etRegisterUsername.setInputType(InputType.TYPE_CLASS_PHONE);
+        binding.etRegisterAuthCode.setInputType(InputType.TYPE_CLASS_NUMBER);
+        StringUtil.StringWatcher(binding.etRegisterPwdInput);
 
-        ivRegisterUsernameDel.setOnClickListener(this);
+        binding.ivRegisterPhoneDel.setOnClickListener(this);
 
-        etRegisterUsername.setOnFocusChangeListener(this);
-        etRegisterUsername.addTextChangedListener(this);
+        binding.etRegisterUsername.setOnFocusChangeListener(this);
+        binding.etRegisterUsername.addTextChangedListener(this);
 
-        etRegisterAuthCode.setOnFocusChangeListener(this);
-        etRegisterAuthCode.addTextChangedListener(this);
+        binding.etRegisterAuthCode.setOnFocusChangeListener(this);
+        binding.etRegisterAuthCode.addTextChangedListener(this);
 
-        etRegisterPwdInput.setOnFocusChangeListener(this);
-        etRegisterPwdInput.addTextChangedListener(this);
+        binding.etRegisterPwdInput.setOnFocusChangeListener(this);
+        binding.etRegisterPwdInput.addTextChangedListener(this);
 
-        btRegisterSubmit.setOnClickListener(this);
+        binding.btRegisterSubmit.setOnClickListener(this);
     }
-
 
     @Override
     public void onClick(View v) {
-        String registerUsername = etRegisterUsername.toString().trim();
-        String registerAuthCode = etRegisterAuthCode.toString().trim();
-        String registerPwd = etRegisterPwdInput.toString().trim();
+        String registerUsername = binding.etRegisterUsername.getText().toString().trim();
+        String registerAuthCode = binding.etRegisterAuthCode.getText().toString().trim();
+        String registerPwd = binding.etRegisterPwdInput.getText().toString().trim();
 
+        int id = v.getId();
+        if (id == R.id.et_register_username) {
+            binding.etRegisterPwdInput.clearFocus();
+            binding.etRegisterAuthCode.clearFocus();
+            binding.etRegisterUsername.setFocusableInTouchMode(true);
+            binding.etRegisterUsername.requestFocus();
+        } else if (id == R.id.et_register_auth_code) {
+            binding.etRegisterPwdInput.clearFocus();
+            binding.etRegisterUsername.clearFocus();
+            binding.etRegisterAuthCode.setFocusableInTouchMode(true);
+            binding.etRegisterAuthCode.requestFocus();
+        } else if (id == R.id.et_register_pwd_input) {
+            binding.etRegisterUsername.clearFocus();
+            binding.etRegisterAuthCode.clearFocus();
+            binding.etRegisterPwdInput.setFocusableInTouchMode(true);
+            binding.etRegisterPwdInput.requestFocus();
+        } else if (id == R.id.iv_register_phone_del) {
+            binding.etRegisterUsername.setText(null);
+            binding.ivRegisterPhoneDel.setVisibility(View.INVISIBLE);
+        } else if (id == R.id.tv_register_sms_call) {
+            // SMS call placeholder
+        } else if (id == R.id.iv_register_pwd_see) {
+            if (!isEye) {
+                binding.ivRegisterPwdSee.setImageResource(images[1]);
+                binding.etRegisterPwdInput.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                isEye = true;
+            } else {
+                binding.ivRegisterPwdSee.setImageResource(images[0]);
+                binding.etRegisterPwdInput.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                isEye = false;
+            }
+            binding.etRegisterPwdInput.setSelection(binding.etRegisterPwdInput.getText().length());
+        } else if (id == R.id.cb_protocol) {
+            // Protocol checkbox placeholder
+        } else if (id == R.id.tv_protocol) {
+            FullScreenDialog.show(RegisterActivity.this, R.layout.layout_tv_protocol, new FullScreenDialog.OnBindView() {
+                @Override
+                public void onBind(FullScreenDialog dialog, View rootView) {
 
-        switch (v.getId()) {
-            case R.id.et_register_username:
-                etRegisterPwdInput.clearFocus();
-                etRegisterAuthCode.clearFocus();
-                etRegisterUsername.setFocusableInTouchMode(true);
-                etRegisterUsername.requestFocus();
-                break;
-            case R.id.et_register_auth_code:
-                etRegisterPwdInput.clearFocus();
-                etRegisterUsername.clearFocus();
-                etRegisterAuthCode.setFocusableInTouchMode(true);
-                etRegisterAuthCode.requestFocus();
-                break;
-            case R.id.et_register_pwd_input:
-                etRegisterUsername.clearFocus();
-                etRegisterAuthCode.clearFocus();
-                etRegisterPwdInput.setFocusableInTouchMode(true);
-                etRegisterPwdInput.requestFocus();
-                break;
-            case R.id.iv_register_phone_del:
-                etRegisterUsername.setText(null);
-                ivRegisterUsernameDel.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.tv_register_sms_call:
-                break;
-            case R.id.iv_register_pwd_see:
-                if (!isEye){
-                    ivRegisterPwdSee.setImageResource(images[1]);
-                    etRegisterPwdInput.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
-                    isEye = true;
-                }else {
-                    ivRegisterPwdSee.setImageResource(images[0]);
-                    etRegisterPwdInput.setTransformationMethod(PasswordTransformationMethod.getInstance());
-                    isEye = false;
                 }
-                etRegisterPwdInput.setSelection(etRegisterPwdInput.getText().length());
-
-                break;
-
-            case R.id.cb_protocol:
-                break;
-            case R.id.tv_protocol:
-                FullScreenDialog.show(RegisterActivity.this, R.layout.layout_tv_protocol, new FullScreenDialog.OnBindView() {
-                    @Override
-                    public void onBind(FullScreenDialog dialog, View rootView) {
-
-                    }
-                }).setOkButton("确定")
-                        .setTitle("服务条款");
-                break;
-            case R.id.bt_register_submit:
-
-                if (!TextUtils.isEmpty(registerUsername) && !TextUtils.isEmpty(registerAuthCode) && !TextUtils.isEmpty(registerPwd)) {
-                    ToastUtil.show("注册成功");
-                    registerRequest();
-                }
-
-                    break;
-            case R.id.ib_navigation_back:
-                finish();
-                break;
+            }).setOkButton("确定")
+                    .setTitle("服务条款");
+        } else if (id == R.id.bt_register_submit) {
+            if (!TextUtils.isEmpty(registerUsername) && !TextUtils.isEmpty(registerAuthCode) && !TextUtils.isEmpty(registerPwd)) {
+                ToastUtil.show("注册成功");
+                registerRequest();
+            }
+        } else if (id == R.id.ib_navigation_back) {
+            finish();
         }
     }
 
     private void registerRequest() {
         startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
     }
-
 
     @Override
     public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -195,53 +140,50 @@ public class RegisterActivity extends AppCompatActivity implements View.OnClickL
 
     @Override
     public void afterTextChanged(Editable s) {
-        String registerUsername = etRegisterUsername.toString().trim();
-        String registerAuthCode = etRegisterAuthCode.toString().trim();
-        String registerPwd = etRegisterPwdInput.toString().trim();
+        String registerUsername = binding.etRegisterUsername.getText().toString().trim();
+        String registerAuthCode = binding.etRegisterAuthCode.getText().toString().trim();
+        String registerPwd = binding.etRegisterPwdInput.getText().toString().trim();
 
-        //判断显示清除按钮
-        if (registerUsername.length()>0){
-            ivRegisterUsernameDel.setVisibility(View.VISIBLE);
-        }else {
-            ivRegisterUsernameDel.setVisibility(View.INVISIBLE);
-        }
-
-        //登录按钮是否可用
-        if (!TextUtils.isEmpty(registerUsername) && !TextUtils.isEmpty(registerAuthCode) && !TextUtils.isEmpty(registerPwd)) {
-            btRegisterSubmit.setBackgroundResource(R.drawable.bg_login_submit);
-            btRegisterSubmit.setTextColor(getResources().getColor(R.color.white));
+        // 判断显示清除按钮
+        if (registerUsername.length() > 0) {
+            binding.ivRegisterPhoneDel.setVisibility(View.VISIBLE);
         } else {
-            btRegisterSubmit.setBackgroundResource(R.drawable.bg_login_submit_lock);
-            btRegisterSubmit.setTextColor(getResources().getColor(R.color.account_lock_font_color));
+            binding.ivRegisterPhoneDel.setVisibility(View.INVISIBLE);
         }
 
+        // 登录按钮是否可用
+        if (!TextUtils.isEmpty(registerUsername) && !TextUtils.isEmpty(registerAuthCode) && !TextUtils.isEmpty(registerPwd)) {
+            binding.btRegisterSubmit.setBackgroundResource(R.drawable.bg_login_submit);
+            binding.btRegisterSubmit.setTextColor(ContextCompat.getColor(this, R.color.white));
+        } else {
+            binding.btRegisterSubmit.setBackgroundResource(R.drawable.bg_login_submit_lock);
+            binding.btRegisterSubmit.setTextColor(ContextCompat.getColor(this, R.color.account_lock_font_color));
+        }
     }
 
     @Override
     public void onFocusChange(View v, boolean hasFocus) {
         int id = v.getId();
 
-        if (id == R.id.et_login_username) {
+        if (id == R.id.et_register_username) {
             if (hasFocus) {
-                etRegisterUsername.setActivated(true);
-                etRegisterAuthCode.setActivated(false);
-                etRegisterPwdInput.setActivated(false);
+                binding.etRegisterUsername.setActivated(true);
+                binding.etRegisterAuthCode.setActivated(false);
+                binding.etRegisterPwdInput.setActivated(false);
             }
-        } else if (id == R.id.et_register_auth_code){
+        } else if (id == R.id.et_register_auth_code) {
             if (hasFocus) {
-                etRegisterUsername.setActivated(false);
-                etRegisterAuthCode.setActivated(true);
-                etRegisterPwdInput.setActivated(false);
+                binding.etRegisterUsername.setActivated(false);
+                binding.etRegisterAuthCode.setActivated(true);
+                binding.etRegisterPwdInput.setActivated(false);
             }
-        }else if (id == R.id.et_register_pwd_input){
+        } else if (id == R.id.et_register_pwd_input) {
             if (hasFocus) {
-                etRegisterUsername.setActivated(false);
-                etRegisterAuthCode.setActivated(false);
-                etRegisterPwdInput.setActivated(true);
+                binding.etRegisterUsername.setActivated(false);
+                binding.etRegisterAuthCode.setActivated(false);
+                binding.etRegisterPwdInput.setActivated(true);
             }
         }
-
-
     }
 
     @Override

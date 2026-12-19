@@ -1,18 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.keysu.customizedrental">
-    <!-- 这个权限用于进行网络定位 -->
-    <!-- 这个权限用于访问GPS定位 -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 用于访问wifi网络信息，wifi信息会用于进行网络定位 -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /> <!-- 获取运营商信息，用于支持提供运营商信息相关的接口 -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!-- 这个权限用于获取wifi的获取权限，wifi信息会用来进行网络定位 -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- 写入扩展存储，向扩展卡写入数据，用于写入离线定位数据 -->
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" /> <!-- 访问网络，网络定位需要上网 -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- 相册 -->
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- Android9.0以上使用前台服务，需要添加权限 -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- 华为手机 -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.CAMERA" /> <!-- 相机 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 定位权限（网络定位 & GPS 定位） -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- 网络与 Wi-Fi 状态 -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 存储与相册权限（适配 Android 10-14） -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <!-- 前台服务与相机 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Android 11+ 包可见性：允许检测并唤起百度地图 App -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="baidumap" />
+        </intent>
+    </queries>
 
     <application
         android:name="com.keysu.customizedrental.MyApplication"
@@ -22,31 +38,54 @@
         android:roundIcon="@mipmap/ic_launcher_house_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name="com.keysu.customizedrental.activity.HouseDetailActivity" />
 
         <meta-data
             android:name="com.baidu.lbsapi.API_KEY"
-            android:value="GttUhumb7gAGBXBM4FsN2Wn9GAGTPj5N" />
+            android:value="${BAIDU_MAP_API_KEY}" />
 
-        <activity android:name="com.keysu.customizedrental.activity.MapSearchHouseActivity" />
-        <activity android:name="com.keysu.customizedrental.activity.ConditionSelectActivity" />
-        <activity android:name="com.keysu.customizedrental.activity.SelectActivity" />
-        <activity android:name="com.keysu.customizedrental.activity.ForgetPwdActivity" />
-        <activity android:name="com.keysu.customizedrental.activity.RegisterActivity" />
-        <activity android:name="com.keysu.customizedrental.activity.CardActivity"/>
-        <activity android:name="com.keysu.customizedrental.activity.ItemDetailActivity"/>
-        <activity android:name="com.keysu.customizedrental.activity.LoginActivity">
+        <activity
+            android:name="com.keysu.customizedrental.activity.LoginActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name="com.keysu.customizedrental.activity.MainActivity"  android:theme="@style/DefaultCityPickerTheme"/>
+
+        <activity
+            android:name="com.keysu.customizedrental.activity.MainActivity"
+            android:exported="false"
+            android:theme="@style/DefaultCityPickerTheme" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.HouseDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.MapSearchHouseActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.ConditionSelectActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.SelectActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.ForgetPwdActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.CardActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.keysu.customizedrental.activity.ItemDetailActivity"
+            android:exported="false" />
 
         <service
             android:name="com.baidu.location.f"
             android:enabled="true"
+            android:exported="false"
             android:process=":remote" />
     </application>
 
